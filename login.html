@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="aidasinfondo.png" rel="icon" type="image/png">
+    <title>AIDA</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #aad1d8 0%, #74c3dd 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            text-align: center;
+            padding: 22px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1e3a8a;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeIn 1s ease-in;
+        }
+        .subjects {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 900px;
+        }
+        .subject-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+        .subject-card img {
+            width: 100%;
+            border-radius: 10px;
+            transition: opacity 0.3s ease;
+        }
+        .subject-card:hover img {
+            opacity: 0.9;
+        }
+        .subject-card h3 {
+            color: #1e3a8a;
+            margin: 15px 0 10px;
+            font-size: 1.5em;
+        }
+        .subject-card p {
+            color: #444;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+        footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>   
+</head>
+<body>
+    <div class="container">
+        <h1>MATERIAS</h1>
+        <div class="subjects" id="subjectsContainer">
+            <div class="subject-card">
+                <a href="estudio.html?subject=physics">
+                    <img src="ramas-fisica.jpg" width="150" height="150" alt="Física">
+                </a>
+                <h3>FÍSICA</h3>
+                <p>Es una ciencia natural que busca entender cómo funciona el universo, desde las partículas subatómicas hasta las galaxias.</p>
+            </div>
+            <div class="subject-card">
+                <a href="estudio.html?subject=biology">
+                    <img src="biologia.jpg" width="150" height="150" alt="Biología">
+                </a>
+                <h3>BIOLOGÍA</h3>
+                <p>Es la ciencia que estudia los seres vivos, sus estructuras, funciones, interacciones con el medio ambiente, evolución y diversidad.</p>
+            </div>
+            <div class="subject-card">
+                <a href="estudio.html?subject=geography">
+                    <img src="Geografia-.png" width="150" height="150" alt="Geografía">
+                </a>
+                <h3>GEOGRAFÍA</h3>
+                <p>La geografía es la ciencia que describe y analiza la Tierra, sus habitantes y sus relaciones, tanto naturales como humanas.</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        © 2025 Estudia Fácil. Todos los derechos reservados por alumnos de la UTL.
+    </footer>
+</body>
+</html>

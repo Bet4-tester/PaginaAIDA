@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="aidasinfondo.png" rel="icon" type="image/png">
+    <title>AIDA - Registro</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #4a6ef9;
+            overflow: hidden;
+            position: relative;
+        }
+        .menu-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 30px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .menu-icon span {
+            width: 100%;
+            height: 3px;
+            background-color: white;
+            display: block;
+            margin: 5px 0;
+        }
+        .search-login {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+        }
+        .welcome-screen {
+            text-align: center;
+            color: white;
+            padding: 50px 20px;
+            position: relative;
+            top: 50px;
+        }
+        .welcome-screen h1 {
+            font-size: 3.5em;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        .welcome-screen h1::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            transform: rotateX(180deg) scaleY(-1);
+            color: rgba(255, 255, 255, 0.3);
+            z-index: -1;
+        }
+        .welcome-screen p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        .btn {
+            background-color: white;
+            color: #4a6ef9;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background-color: #e0e0e0;
+        }
+        /* Texto nube habla Aida*/
+        .nube-character {
+            position: absolute; 
+            text-transform: uppercase;
+            bottom: 20px;
+            left: -480px;
+            width: 10px;
+            top: 280px;
+        }
+        /* Texto nube habla Aida*/
+        .nube-character img {
+            width: 3000%;
+        }
+
+        /* Configurar imagen aida pocisiones*/
+        .aida-character {
+            position: absolute;
+            bottom: 20px;
+            left: -700px;
+            width: 100px;
+            top: 460px;
+        }
+        /* Configurar imagen aida tamaño*/
+        .aida-character img {
+            width: 400%;
+        }
+
+    
+        .bubbles {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            overflow: visible;
+            z-index: -1;
+        }
+        .bubble {
+            position: absolute;
+            top: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            animation: float 3s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            100% { transform: translateY(-100vh); }
+        }
+         footer {
+            position: fixed;
+            bottom: 0px;
+            width: 100%;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-icon">
+    </div>
+    
+    <div class="welcome-screen">
+         <div class="nube-character">
+            <img src="nubeaida.png" alt="NUBE Character">
+        </div>
+        <a href="register.html" button class="btn" style="position: relative; left: 850px; top: -110px;" class="search-login">Iniciar sesión</a>
+        <h1 data-text="">¡CRECE, APRENDE Y EVOLUCIONA!</h1>
+        <p>Únete a AIDA y comienza tu viaje hacia el éxito en tus exámenes.</p>
+        <button class="btn" onclick="window.location.href='datos_registro.html'">Regístrate Ahora!</button>
+       
+        <div class="aida-character">
+            <img src="aidasinfondo.png" alt="AIDA Character">
+            <div class="aida-text" data-text=""></div>
+        </div>
+    </div>
+    <div class="bubbles">
+        <div class="bubble" style="left: 10%; width: 100px; height: 100px; animation-delay: 0s;"></div>
+        <div class="bubble" style="left: 30%; width: 150px; height: 150px; animation-delay: 2s;"></div>
+        <div class="bubble" style="left: 60%; width: 80px; height: 80px; animation-delay: 4s;"></div>
+        
+    </div>
+    
+   
+    
+    <script>
+        function createBubble() {
+        const bubble = document.createElement("div");
+        const size = Math.random() * 150 + 50;
+         bubble.className = "bubble";
+         bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${Math.random() * 100}%`;
+        bubble.style.animationDuration = `${Math.random() * 1 + 3}s`;
+        bubble.style.animationDelay = `${Math.random() * 1}s`;
+         document.querySelector(".bubbles").appendChild(bubble);
+        setTimeout(() => bubble.remove(), 5000);
+     }
+    setInterval(createBubble, 100);
+    </script>
+</body>
+</html>
+
+
+       

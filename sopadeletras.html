@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="aidasinfondo.png" rel="icon" type="image/png">
+    <title>Sopa de Letras - Estudia Fácil</title>
+    <style>
+        body {
+            background-color: #124150;
+            font-family: Arial, sans-serif;
+        }
+
+        #wordSearchContainer {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        #wordSearchContainer div {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            cursor: pointer;
+        }
+
+        #wordSearchContainer div.selected {
+            background-color: #add8e6;
+        }
+
+        .selected {
+            background-color: #90ee90;
+        }
+
+        .found {
+            background-color: #ffcccb;
+        }
+
+        .wordsList {
+            margin: 20px auto;
+            max-width: 90vw;
+            padding: 10px;
+            background-color: #f7f7f7;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .wordsList div {
+            padding: 8px 16px;
+            margin: 5px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            text-align: center;
+        }
+
+        .wordsList div.found::after {
+            content: ' ✔️';
+            color: green;
+        }
+
+        .wordsList div.found {
+            background-color: #90ee90;
+            text-decoration: none;
+        }
+
+        .subjects {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .subject-card {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        .subject-card h3 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .subject-card p {
+            margin: 10px 0 0;
+            font-size: 16px;
+        }
+
+        #gameContainer {
+            display: none;
+            text-align: center;
+        }
+
+        #generateNew, #backButton {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #timer {
+            margin: 10px auto;
+            padding: 10px;
+            font-size: 18px;
+            background-color: #f7f7f7;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="subjects">
+        <h2>MATERIAS</h2>
+        <div class="subject-card" onclick="startGame('FÍSICA')">
+            <h3>FÍSICA</h3>
+            <p>Es una ciencia natural que busca entender cómo funciona el universo, desde las partículas subatómicas hasta las galaxias.</p>
+        </div>
+        <div class="subject-card" onclick="startGame('BIOLOGÍA')">
+            <h3>BIOLOGÍA</h3>
+            <p>Es la ciencia que estudia los seres vivos, sus estructuras, funciones, interacciones con el medio ambiente, evolución y diversidad.</p>
+        </div>
+        <div class="subject-card" onclick="startGame('GEOGRAFÍA')">
+            <h3>GEOGRAFÍA</h3>
+            <p>La geografía es la ciencia que describe y analiza la Tierra, sus habitantes y sus relaciones, tanto naturales como humanas.</p>
+        </div>
+    </div>
+
+    <div id="gameContainer">
+        <button id="generateNew">Generar Nueva Sopa de Letras</button>
+        <a href="login.html">
+            <button id="backButton">Regresar al apartado de Materias</button>
+        </a>
+        <div id="timer">Tiempo: 00:00</div>
+        <div id="wordSearchContainer"></div>
+        <div id="wordsList" class="wordsList"></div>
+    </div>
+
+    <footer>
+        © 2025 Estudia Fácil. Todos los derechos reservados por alumnos de la UTL.
+    </footer>
+
+    <script>
+        const wordLists = {
+            'FÍSICA': ['FUERZA', 'ENERGIA', 'MASA', 'VELOCIDAD', 'GRAVEDAD', 'INERCIALES', 'GRAVITADOR', 'MAGNETISMO', 'CONDUCTORA', 'INERCIALES'],
+            'BIOLOGÍA': ['CELULA', 'GENES', 'ECOSISTEMA', 'EVOLUCION', 'CLOROFILA', 'MUTACION', 'METABOLITO', 'CROMOSOMAS', 'HERBIVORO', 'GENETICA'],
+            'GEOGRAFÍA': ['RIO', 'MONTANA', 'CLIMA', 'CONTINENTE', 'CORDILLERA', 'ECUATORIAL', 'ESTADOS', 'LONGITUDES', 'VOLCANICOS', 'GLACIARICO'] 
+        };
+
+        let currentWords = [];
+        const gridSize = 10;
+        let wordGrid;
+        let currentSelection = [];
+        let wordsFound = [];
+        let timerInterval;
+        let startTime;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('backButton').addEventListener('click', returnToSubjects);
+        });
+
+        function startGame(subject) {
+            currentWords = wordLists[subject];
+            document.querySelector('.subjects').style.display = 'none';
+            document.getElementById('gameContainer').style.display = 'block';
+            startTimer();
+            startNewGame();
+        }
+
+        function returnToSubjects() {
+            stopTimer();
+            document.getElementById('gameContainer').style.display = 'none';
+            document.querySelector('.subjects').style.display = 'block';
+        }
+
+        function startNewGame() {
+            stopTimer();
+            startTimer();
+            wordGrid = generateEmptyGrid(gridSize);
+            currentSelection = [];
+            wordsFound = [];
+            placeWordsInGrid(currentWords, wordGrid);
+            renderGrid(wordGrid);
+            renderWordsList(currentWords);
+            document.getElementById('generateNew').addEventListener('click', startNewGame);
+        }
+
+        function startTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60).toString().padStart(2, '0');
+            const seconds = (elapsed % 60).toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `Tiempo: ${minutes}:${seconds}`;
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            document.getElementById('timer').textContent = 'Tiempo: 00:00';
+        }
+
+        function generateEmptyGrid(size) {
+            return Array(size).fill(null).map(() => Array(size).fill('_'));
+        }
+
+        function placeWordsInGrid(words, grid) {
+            words.forEach(word => {
+                let placed = false;
+                while (!placed) {
+                    const row = Math.floor(Math.random() * gridSize);
+                    const col = Math.floor(Math.random() * (gridSize - word.length));
+                    if (canPlaceWordAt(word, grid, row, col)) {
+                        for (let i = 0; i < word.length; i++) {
+                            grid[row][col + i] = word[i];
+                        }
+                        placed = true;
+                    }
+                }
+            });
+        }
+
+        function canPlaceWordAt(word, grid, row, col) {
+            for (let i = 0; i < word.length; i++) {
+                if (grid[row][col + i] !== '_') return false;
+            }
+            return true;
+        }
+
+        function renderGrid(grid) {
+            const container = document.getElementById('wordSearchContainer');
+            container.innerHTML = '';
+            grid.forEach((row, rowIndex) => {
+                row.forEach((cell, colIndex) => {
+                    const cellElement = document.createElement('div');
+                    cellElement.textContent = cell === '_' ? String.fromCharCode(65 + Math.floor(Math.random() * 26)) : cell;
+                    cellElement.dataset.index = rowIndex * gridSize + colIndex;
+                    cellElement.addEventListener('click', () => selectCell(rowIndex, colIndex, cellElement));
+                    container.appendChild(cellElement);
+                });
+            });
+        }
+
+        function renderWordsList(words) {
+            const wordsListContainer = document.getElementById('wordsList');
+            wordsListContainer.innerHTML = '';
+            words.forEach(word => {
+                const wordElement = document.createElement('div');
+                wordElement.textContent = word;
+                wordElement.setAttribute('data-word', word);
+                wordsListContainer.appendChild(wordElement);
+            });
+        }
+
+        function selectCell(rowIndex, colIndex, cellElement) {
+            const index = rowIndex * gridSize + colIndex;
+            if (currentSelection.includes(index)) return;
+            cellElement.classList.add('selected');
+            currentSelection.push(index);
+
+            const selectedWord = currentSelection.map(idx => {
+                const row = Math.floor(idx / gridSize);
+                const col = idx % gridSize;
+                return wordGrid[row][col];
+            }).join('');
+
+            if (currentWords.includes(selectedWord) && !wordsFound.includes(selectedWord)) {
+                wordsFound.push(selectedWord);
+                currentSelection.forEach(idx => {
+                    document.querySelector(`[data-index="${idx}"]`).classList.add('found');
+                });
+                document.querySelector(`[data-word="${selectedWord}"]`).classList.add('found');
+                currentSelection = [];
+
+                if (wordsFound.length === currentWords.length) {
+                    stopTimer();
+                    setTimeout(() => {
+                        alert('¡Has ganado!');
+                        startNewGame();
+                    }, 1000);
+                }
+            } else if (!currentWords.some(word => word.startsWith(selectedWord))) {
+                currentSelection.forEach(idx => {
+                    document.querySelector(`[data-index="${idx}"]`).classList.remove('selected');
+                });
+                currentSelection = [];
+            }
+        }
+    </script>
+</body>
+</html>

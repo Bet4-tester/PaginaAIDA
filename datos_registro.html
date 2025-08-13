@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="aidasinfondo.png" rel="icon" type="image/png">      
+    <title>AIDA Interface</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #4b5efc, #b67ce3);
+        }
+        .container {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            width: 600px; /* Ancho fijo para mejor centrado */
+        }
+        .content {
+            padding: 20px;
+            color: #fff;
+            width: 100%;
+        }
+        .title {
+            font-size: 3em;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .robot {
+            position: absolute;
+            left: 20px;
+            top: 80%;
+            transform: translateY(-50%);
+        }
+        .speech-bubble {
+            position: relative;
+            background: #2a3eb1;
+            border-radius: 10px;
+            padding: 10px 20px;
+            margin-left: 80px;
+            font-size: 1.2em;
+        }
+        .speech-bubble:after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent #2a3eb1 transparent transparent;
+        }
+        .form-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            width: 80%; /* Ancho relativo para centrado */
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            text-align: center; /* Centra el texto dentro del input */
+        }
+        .form-group input[type="date"] {
+            padding: 10px 1; /* Ajuste para el calendario */
+        }
+        .form-group input::placeholder {
+            color: #ddd;
+            text-align: center; /* Centra el placeholder */
+        }
+        .error {
+            color: #ff4444;
+            font-size: 0.9em;
+            display: block;
+            margin-top: 5px;
+            visibility: hidden;
+            text-align: center;
+        }
+        .show-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #000; /* Ícono negro por defecto */
+            cursor: pointer;
+            font-size: 1.2em;
+            padding: 5px;
+            transition: color 0.3s ease; /* Transición suave de color */
+        }
+        .show-password.hidden {
+            color: #808080; /* Gris cuando está oculto */
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .btn-google {
+            background: #db4437;
+            color: #fff;
+        }
+        .btn-facebook {
+            background: #3b5998;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="title">AIDA</div>
+            <div class="robot">
+                <img src="aidasinfondo.png" alt="Robot" style="width: 300px;">
+                <div class="speech-bubble">¡Hola, bienvenid@!</div>
+            </div>
+            <div class="form-section">
+                <h2>Información personal</h2>
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="nombre" placeholder="SD">
+                    <span class="error" id="error-nombre">Este campo es obligatorio</span>
+                </div>
+                <div class="form-group">
+                    <label>Apellido</label>
+                    <input type="text" id="apellido" placeholder="SD">
+                    <span class="error" id="error-apellido">Este campo es obligatorio</span>
+                </div>
+                <div class="form-group">
+                    <label>Apellido Materno</label>
+                    <input type="text" id="apellidoMaterno" placeholder="SD">
+                    <span class="error" id="error-apellidoMaterno">Este campo es obligatorio</span>
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="correo" placeholder="ejemplo@dominio.com">
+                    <span class="error" id="error-correo">Este campo es obligatorio</span>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="contrasena" placeholder="Ingresa tu contraseña">
+                    <span class="error" id="error-contrasena">Este campo es obligatorio</span>
+                    <button type="button" class="show-password" id="togglePassword">👁️</button>
+                </div>
+                <div class="form-group">
+                    <label>Número de teléfono</label>
+                    <input type="text" id="telefono" placeholder="SD">
+                    <span class="error" id="error-telefono">Este campo es obligatorio</span>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de nacimiento</label>
+                    <input type="date"  min="1900-01-01" max="2015-12-31" id="fecha">
+                    <span class="error" id="error-fecha">Este campo es obligatorio</span>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="https://www.google.com/">
+                    <button class="btn btn-google">Iniciar sesión con Google</button >
+                           </a>
+                        <a href="https://www.facebook.com/">
+                            <button class="btn btn-facebook">Iniciar sesión con Facebook</button>
+                        </a>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const inputs = {
+            nombre: { element: document.getElementById('nombre'), error: document.getElementById('error-nombre') },
+            apellido: { element: document.getElementById('apellido'), error: document.getElementById('error-apellido') },
+            apellidoMaterno: { element: document.getElementById('apellidoMaterno'), error: document.getElementById('error-apellidoMaterno') },
+            correo: { element: document.getElementById('correo'), error: document.getElementById('error-correo') },
+            contrasena: { element: document.getElementById('contrasena'), error: document.getElementById('error-contrasena') },
+            telefono: { element: document.getElementById('telefono'), error: document.getElementById('error-telefono') },
+            fecha: { element: document.getElementById('fecha'), error: document.getElementById('error-fecha') }
+        };
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                let hasError = false;
+                for (const key in inputs) {
+                    const { element, error } = inputs[key];
+                    if (!element.value.trim()) {
+                        error.style.visibility = 'visible';
+                        hasError = true;
+                    } else {
+                        error.style.visibility = 'hidden';
+                    }
+                }
+                if (!hasError) {
+                    window.location.href = 'index.html'; // Redirige a otro archivo HTML
+                }
+            }
+        });
+
+        const passwordInput = document.getElementById('contrasena');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.classList.toggle('hidden', type === 'password');
+        });
+    </script>
+</body>
+</html>

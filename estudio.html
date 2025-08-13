@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="aidasinfondo.png" rel="icon" type="image/png">
+    <title>Guía de Estudio o Preguntas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #124150 0%, #146c81 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        button, .download-link {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #1aa2bb, #4a90e2);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button:hover, .download-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active, .download-link:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            display: none;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .content h2 {
+            color: #4a90e2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #4a90e2;
+            padding-bottom: 10px;
+        }
+
+        .content ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .content li {
+            background-color: #fff;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .content li:hover {
+            transform: translateX(5px);
+        }
+
+        .content p {
+            line-height: 1.8;
+            color: #34495e;
+            font-size: 1.1em;
+        }
+
+        .back-button {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .back-button a {
+            display: inline-block;
+            padding: 10px 20px;
+            font-size: 1em;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #6b7280, #9ca3af);
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .back-button a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            button, .download-link {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="page-title">Guía de Estudio o Preguntas</h1>
+        <div class="buttons">
+            <a id="download-guide" class="download-link" href="Guias/Geografia AIDA.pdf/Fisica AIDA.pdf/Biologia AIDA.pdf" download>Descargar Guía de Estudio</a>
+            <button onclick="window.location.href='preguntas.html?subject=' + getSubjectFromURL()">Ir a Preguntas</button>
+            <button onclick="window.location.href='sopadeletras.html?subject=' + getSubjectFromURL()">Sopa de Letras</button>
+
+        </div>
+        <div id="questions" class="content">
+            <h2>Preguntas</h2>
+            <div id="questions-content"></div>
+        </div>
+        <div class="back-button">
+            <a href="login.html">Volver a Materias</a>
+        </div>
+    </div>
+
+    <script>
+        const contentData = {
+            physics: {
+                title: "Física",
+                pdf: "Guias/Fisica AIDA.pdf",
+                questions: `
+                    <p>Aquí tienes una lista de los bloques que se veran:</p>
+                    <h5>FISICA 1</h5>
+                    <ul>
+                        <li>Bloque 1: Medicion y sistema de unidades</li>
+                        <li>Bloque 2: Cinematica</li>
+                    <h5>FISICA 2</h5>
+                        <li>Bloque 1: Fluidos</li>
+                        <li>Bloque 2: Termología</li>
+                        <li>Bloque 3: Electricidad</li>
+                    </ul>
+                    <p>Intenta responder cada pregunta para evaluar tu comprensión.</p>
+                `
+            },
+            biology: {
+                title: "Biología",
+                pdf: "Guias/Biologia AIDA.pdf",
+                questions: `
+                    <p>Aquí tienes una lista de los bloques que se veran:</p>
+                    <ul>
+                        <li>Pregunta 1: ¿Cuáles son las partes de una célula?</li>
+                        <li>Pregunta 2: Explica qué es el ADN.</li>
+                        <li>Pregunta 3: Define un ecosistema y da un ejemplo.</li>
+                    </ul>
+                    <p>Intenta responder cada pregunta para evaluar tu comprensión.</p>
+                `
+            },
+            geography: {
+                title: "Geografía",
+                pdf: "Guias/Geografia AIDA.pdf",
+                questions: `
+                    <p>Aquí tienes una lista de los bloques que se veran:</p>
+                    <ul>
+                        <li> Bloque 1: Geografía como ciencia</li>
+                        <li> Bloque 2: La tierra como astro</li>
+                        <li> Bloque 3: La tierra como un sistema</li>
+                    </ul>
+                    <p>Intenta responder cada pregunta para evaluar tu comprensión.</p>
+                `
+            }
+        };
+
+        function getSubjectFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('subject') || 'physics';
+        }
+
+        function showContent(sectionId) {
+            document.querySelectorAll('.content').forEach(content => {
+                content.classList.remove('active');
+                content.style.opacity = '0';
+            });
+
+            const selectedContent = document.getElementById(sectionId);
+            selectedContent.classList.add('active');
+            setTimeout(() => {
+                selectedContent.style.opacity = '1';
+            }, 50);
+
+            selectedContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateContent() {
+            const subject = getSubjectFromURL();
+            const data = contentData[subject] || contentData.physics;
+            document.getElementById('page-title').textContent = `Guía de Estudio o Preguntas - ${data.title}`;
+            document.getElementById('download-guide').href = data.pdf;
+            document.getElementById('questions-content').innerHTML = data.questions;
+        }
+
+        window.onload = () => {
+            updateContent();
+            showContent('questions');
+        };
+    </script>
+</body>
+</html>

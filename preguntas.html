@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="aidasinfondo.png" rel="icon" type="image/png">
+    <title>Preguntas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            width: 100%;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 0%;
+            height: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            text-align: center;
+            color: white;
+            line-height: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .question {
+            color: #34495e;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .options label {
+            display: block;
+            padding: 10px;
+            margin: 5px 0;
+            background-color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .options label.correct {
+            background-color: #28a745; /* Verde para respuestas correctas */
+            color: white;
+        }
+
+        .options label.wrong {
+            background-color: #dc3545; /* Rojo para respuestas incorrectas */
+            color: white;
+        }
+
+        .options label:hover {
+            background-color: #e0e0e0;
+        }
+
+        .options input {
+            margin-right: 10px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between; /* Alinea a los lados con espacio entre ellos */
+            align-items: flex-start; /* Alineación superior */
+            gap: 20px; /* Espacio entre los botones */
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button a {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(45deg, #6b7280, #9ca3af);
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .score {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #34495e;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            button, .back-button a {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+
+            .button-container {
+                flex-direction: column; /* Apila en pantallas pequeñas */
+                align-items: center; /* Centra en columna */
+                gap: 10px; /* Reduce el espacio en pantallas pequeñas */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="page-title">Preguntas</h1>
+        <div class="progress-bar">
+            <div id="progress" class="progress">0%</div>
+        </div>
+        <div id="question-container" class="question-container">
+            <p id="question" class="question"></p>
+            <ul id="options" class="options"></ul>
+        </div>
+        <div class="button-container" id="navigation-buttons">
+            <div class="back-button">
+                <a href="login.html">Volver a Materias</a>
+            </div>
+            <button id="submit-btn" onclick="submitAnswer()">Enviar Respuesta</button>
+        </div>
+        <div id="score" class="score"></div>
+    </div>
+
+    <script>
+        const questionData = {
+            physics: [
+                { question: "¿Cuál es la diferencia entre distancia y desplazamiento en la cinemática?", options: ["La distancia considera dirección y el desplazamiento no", "La distancia es el camino recorrido y el desplazamiento es el cambio de posición", "La distancia es siempre menor que el desplazamiento", "No existe diferencia entre ambos"], answer: "La distancia es el camino recorrido y el desplazamiento es el cambio de posición" },
+                { question: "¿Cómo se calcula la presión hidrostática que experimenta un buzo sumergido en agua?", options: ["P = m ⋅ a", "P = F / A", "P = ρ ⋅ g ⋅ h", "P = V ⋅ I"], answer: "P = ρ ⋅ g ⋅ h" },
+                { question: "¿Qué describe el principio de Arquímedes?", options: ["El calor fluye de un cuerpo caliente a uno frío", "Todo cuerpo sumergido en un fluido recibe un empuje igual al peso del fluido desplazado", "La energía no se crea ni se destruye", "La fuerza es igual a masa por aceleración"], answer: "Todo cuerpo sumergido en un fluido recibe un empuje igual al peso del fluido desplazado" },
+                { question: "¿Qué ocurre con un material cuando se calienta, según la dilatación térmica?", options: ["Se contrae en todas sus dimensiones", "Aumenta su masa", "Se expande en longitud, área o volumen dependiendo del tipo de dilatación", "Pierde sus propiedades físicas"], answer: "Se expande en longitud, área o volumen dependiendo del tipo de dilatación" },
+                { question: "¿Cuál es la diferencia entre flujo y gasto en hidrodinámica?", options: ["El flujo se mide en m/s y el gasto en Newtons", "El flujo es volumen por tiempo y el gasto es área por velocidad", "Ambos son equivalentes", "El gasto solo aplica en sólidos"], answer: "El flujo es volumen por tiempo y el gasto es área por velocidad" },
+                { question: "Usando notación científica, ¿cuál es la distancia entre la Tierra y el Sol y por qué es útil?", options: ["1.5 × 10⁸ km, facilita escribir y manejar números muy grandes", "1.5 × 10⁶ km, para cálculos de masa", "1.5 × 10¹² km, para cálculos de energía", "1.5 × 10³ km, para medir satélites"], answer: "1.5 × 10⁸ km, facilita escribir y manejar números muy grandes" },
+                { question: "¿Qué representa la Ley de Ohm?", options: ["La relación entre carga y voltaje", "La relación entre voltaje, corriente y resistencia", "La relación entre potencia y trabajo", "La relación entre masa y energía"], answer: "La relación entre voltaje, corriente y resistencia" },
+                { question: "¿Cómo funciona la transferencia de calor por conducción, convección y radiación?", options: ["Conducción: ondas; Convección: partículas; Radiación: vacío", "Conducción: contacto directo; Convección: movimiento de fluido; Radiación: ondas electromagnéticas", "Conducción: vacío; Convección: energía nuclear; Radiación: sólido", "Conducción: calor solar; Convección: calor del aire; Radiación: agua"], answer: "Conducción: contacto directo; Convección: movimiento de fluido; Radiación: ondas electromagnéticas" },
+                { question: "En el movimiento parabólico, ¿qué tipo de movimiento ocurre en los ejes x e y?", options: ["Movimiento rectilíneo uniforme en x y caída libre en y", "Movimiento circular en x y oscilación en y", "Movimiento acelerado en ambos ejes", "Movimiento uniforme en ambos ejes"], answer: "Movimiento rectilíneo uniforme en x y caída libre en y" },
+                { question: "¿Qué establece la Ley de Coulomb sobre la interacción entre dos cargas eléctricas?", options: ["Las cargas se atraen siempre", "La fuerza entre cargas es proporcional a la suma de sus masas", "La fuerza entre cargas es directamente proporcional al producto de sus cargas e inversamente proporcional al cuadrado de la distancia", "Las cargas solo interactúan si son iguales"], answer: "La fuerza entre cargas es directamente proporcional al producto de sus cargas e inversamente proporcional al cuadrado de la distancia" },
+                { question: "¿Cuál es la diferencia entre distancia y desplazamiento en la cinemática?", options: ["La distancia considera dirección y el desplazamiento no", "La distancia es el camino recorrido y el desplazamiento es el cambio de posición", "La distancia es siempre menor que el desplazamiento", "No existe diferencia entre ambos"], answer: "La distancia es el camino recorrido y el desplazamiento es el cambio de posición" },
+                { question: "¿Cómo se calcula la presión hidrostática que experimenta un buzo sumergido en agua?", options: ["P = m ⋅ a", "P = F / A", "P = ρ ⋅ g ⋅ h", "P = V ⋅ I"], answer: "P = ρ ⋅ g ⋅ h" },
+                { question: "¿Qué describe el principio de Arquímedes?", options: ["El calor fluye de un cuerpo caliente a uno frío", "Todo cuerpo sumergido en un fluido recibe un empuje igual al peso del fluido desplazado", "La energía no se crea ni se destruye", "La fuerza es igual a masa por aceleración"], answer: "Todo cuerpo sumergido en un fluido recibe un empuje igual al peso del fluido desplazado" },
+                { question: "¿Qué ocurre con un material cuando se calienta, según la dilatación térmica?", options: ["Se contrae en todas sus dimensiones", "Aumenta su masa", "Se expande en longitud, área o volumen dependiendo del tipo de dilatación", "Pierde sus propiedades físicas"], answer: "Se expande en longitud, área o volumen dependiendo del tipo de dilatación" },
+                { question: "¿Cuál es la diferencia entre flujo y gasto en hidrodinámica?", options: ["El flujo se mide en m/s y el gasto en Newtons", "El flujo es volumen por tiempo y el gasto es área por velocidad", "Ambos son equivalentes", "El gasto solo aplica en sólidos"], answer: "El flujo es volumen por tiempo y el gasto es área por velocidad" },
+                { question: "Usando notación científica, ¿cuál es la distancia entre la Tierra y el Sol y por qué es útil?", options: ["1.5 × 10⁸ km, facilita escribir y manejar números muy grandes", "1.5 × 10⁶ km, para cálculos de masa", "1.5 × 10¹² km, para cálculos de energía", "1.5 × 10³ km, para medir satélites"], answer: "1.5 × 10⁸ km, facilita escribir y manejar números muy grandes" },
+                { question: "¿Qué representa la Ley de Ohm?", options: ["La relación entre carga y voltaje", "La relación entre voltaje, corriente y resistencia", "La relación entre potencia y trabajo", "La relación entre masa y energía"], answer: "La relación entre voltaje, corriente y resistencia" },
+                { question: "¿Cómo funciona la transferencia de calor por conducción, convección y radiación?", options: ["Conducción: ondas; Convección: partículas; Radiación: vacío", "Conducción: contacto directo; Convección: movimiento de fluido; Radiación: ondas electromagnéticas", "Conducción: vacío; Convección: energía nuclear; Radiación: sólido", "Conducción: calor solar; Convección: calor del aire; Radiación: agua"], answer: "Conducción: contacto directo; Convección: movimiento de fluido; Radiación: ondas electromagnéticas" },
+                { question: "En el movimiento parabólico, ¿qué tipo de movimiento ocurre en los ejes x e y?", options: ["Movimiento rectilíneo uniforme en x y caída libre en y", "Movimiento circular en x y oscilación en y", "Movimiento acelerado en ambos ejes", "Movimiento uniforme en ambos ejes"], answer: "Movimiento rectilíneo uniforme en x y caída libre en y" },
+                { question: "¿Qué establece la Ley de Coulomb sobre la interacción entre dos cargas eléctricas?", options: ["Las cargas se atraen siempre", "La fuerza entre cargas es proporcional a la suma de sus masas", "La fuerza entre cargas es directamente proporcional al producto de sus cargas e inversamente proporcional al cuadrado de la distancia", "Las cargas solo interactúan si son iguales"], answer: "La fuerza entre cargas es directamente proporcional al producto de sus cargas e inversamente proporcional al cuadrado de la distancia" },
+                { question: "¿Qué es la aceleración centrípeta?", options: ["Aceleración en línea recta", "Aceleración debido a la gravedad", "Aceleración que mantiene el movimiento circular", "Aceleración en caída libre"], answer: "Aceleración que mantiene el movimiento circular" },
+                { question: "¿Qué es la ley de Hooke?", options: ["Fuerza = masa × aceleración", "Deformación proporcional a la fuerza aplicada", "Energía conservada en sistemas cerrados", "Presión inversa al volumen"], answer: "Deformación proporcional a la fuerza aplicada" },
+                { question: "¿Qué mide la constante de Boltzmann?", options: ["Carga eléctrica", "Relación entre temperatura y energía", "Velocidad de la luz", "Masa atómica"], answer: "Relación entre temperatura y energía" },
+                { question: "¿Qué es el efecto Doppler?", options: ["Cambio en frecuencia debido al movimiento relativo", "Reflexión de ondas", "Difracción de luz", "Polarización de ondas"], answer: "Cambio en frecuencia debido al movimiento relativo" },
+                { question: "¿Qué es la inercia?", options: ["Tendencia de un cuerpo a cambiar de movimiento", "Tendencia de un cuerpo a mantener su estado de movimiento", "Fuerza de fricción", "Energía cinética"], answer: "Tendencia de un cuerpo a mantener su estado de movimiento" },
+                { question: "¿Qué establece la segunda ley de la termodinámica?", options: ["Energía se conserva", "Entropía aumenta en sistemas cerrados", "Temperatura absoluta cero", "Calor fluye de caliente a frío"], answer: "Entropía aumenta en sistemas cerrados" },
+                { question: "¿Qué es la constante de Planck?", options: ["Velocidad de la luz en vacío", "Cuantificación de la energía", "Carga del electrón", "Masa del protón"], answer: "Cuantificación de la energía" },
+                { question: "¿Qué es el principio de Bernoulli?", options: ["Presión inversa a la velocidad en fluidos", "Fuerza igual a masa por aceleración", "Energía potencial gravitatoria", "Carga conservada"], answer: "Presión inversa a la velocidad en fluidos" },
+                { question: "¿Qué mide el voltímetro?", options: ["Corriente eléctrica", "Diferencia de potencial", "Resistencia", "Potencia"], answer: "Diferencia de potencial" },
+                { question: "¿Qué es la relatividad especial?", options: ["Teoría de la gravedad", "Constancia de la velocidad de la luz", "Movimiento armónico simple", "Ondas electromagnéticas"], answer: "Constancia de la velocidad de la luz" }
+            ],
+            biology: [
+                { question: "¿Qué característica de la ciencia implica analizar resultados de forma estructurada?", options: ["Empírica", "Metódica", "Teórica", "Casual"], answer: "Metódica" },
+                { question: "Una afirmación se considera objetiva cuando:", options: ["Se publica en revistas científicas", "Se basa en hechos verificables y no en prejuicios", "Es aceptada por la mayoría", "Incluye opiniones personales"], answer: "Se basa en hechos verificables y no en prejuicios" },
+                { question: "¿Qué implica que la ciencia sea verificable?", options: ["Que tiene resultados instantáneos", "Que puede repetirse y validarse mediante experimentos", "Que nunca se equivoca", "Que se basa en hipótesis"], answer: "Que puede repetirse y validarse mediante experimentos" },
+                { question: "La ciencia es modificable porque:", options: ["Cambia según modas", "Sus teorías evolucionan con nuevas evidencias", "Depende de creencias", "Está sujeta a emociones"], answer: "Sus teorías evolucionan con nuevas evidencias" },
+                { question: "¿Cuál es el primer paso del método científico?", options: ["Formulación de hipótesis", "Observación", "Experimentación", "Análisis"], answer: "Observación" },
+                { question: "¿Qué se hace en el diseño de experimento?", options: ["Se repite la observación", "Redacción de conclusiones", "Se plantea el problema", "Se elabora el cronograma y se definen instrumentos"], answer: "Se elabora el cronograma y se definen instrumentos" },
+                { question: "¿Qué permite comprobar o rechazar la hipótesis?", options: ["Bibliografía", "Preguntas abiertas", "Experimentación", "Modelos teóricos"], answer: "Experimentación" },
+                { question: "¿Qué se realiza antes de plantear una hipótesis?", options: ["Comprobación", "Publicación", "Conclusión", "Planteamiento del problema"], answer: "Planteamiento del problema" },
+                { question: "La zoología estudia:", options: ["Plantas", "Virus", "Células", "Animales"], answer: "Animales" },
+                { question: "¿Qué rama de la biología estudia la herencia?", options: ["Anatomía", "Ecología", "Fisiología", "Genética"], answer: "Genética" },
+                { question: "¿Cuál rama estudia los microorganismos?", options: ["Citología", "Botánica", "Genética", "Microbiología"], answer: "Microbiología" },
+                { question: "¿Qué estudia la biología molecular?", options: ["Ecosistemas", "Reacciones químicas", "Células madre", "ADN y proteínas"], answer: "ADN y proteínas" },
+                { question: "¿Qué ciencia ayuda a entender la respiración celular desde sus leyes?", options: ["Matemáticas", "Química", "Informática", "Física"], answer: "Química" },
+                { question: "¿Qué ciencia permite estudiar la distribución geográfica de seres vivos?", options: ["Genética", "Física", "Anatomía", "Geografía"], answer: "Geografía" },
+                { question: "¿Cuál apoya el estudio del registro fósil?", options: ["Medicina", "Biología molecular", "Zoología", "Geología"], answer: "Geología" },
+                { question: "¿Qué ciencia se relaciona con la creación de vacunas y diagnóstico?", options: ["Informática", "Ecología", "Botánica", "Medicina"], answer: "Medicina" },
+                { question: "¿Qué proceso consiste en crear nuevos organismos?", options: ["Crecimiento", "Adaptación", "Irritabilidad", "Reproducción"], answer: "Reproducción" },
+                { question: "¿Qué característica permite responder a estímulos?", options: ["Reproducción", "Crecimiento", "Metabolismo", "Irritabilidad"], answer: "Irritabilidad" },
+                { question: "¿Qué es el anabolismo?", options: ["Proceso de envejecimiento", "Regulación hormonal", "Degradación de nutrientes", "Síntesis de moléculas complejas"], answer: "Síntesis de moléculas complejas" },
+                { question: "¿Qué describe la estructura de los seres vivos?", options: ["Genética", "Bioinformática", "Evolución", "Anatomía"], answer: "Anatomía" },
+                { question: "¿Cuáles son bioelementos primarios?", options: ["Zinc, hierro, cloro", "Agua, glucosa y proteínas", "Calcio, potasio y sodio", "Carbono, hidrógeno, oxígeno, nitrógeno, fósforo, azufre"], answer: "Carbono, hidrógeno, oxígeno, nitrógeno, fósforo, azufre" },
+                { question: "¿Qué biomolécula es fuente principal de energía?", options: ["Lípidos", "Vitaminas", "Proteínas", "Carbohidratos"], answer: "Carbohidratos" },
+                { question: "¿Cuál es la función principal del ADN?", options: ["Energía celular", "Digestión", "Defensa inmunológica", "Almacenamiento de información genética"], answer: "Almacenamiento de información genética" },
+                { question: "¿Qué biomolécula es insoluble en agua?", options: ["Proteínas", "Ácidos nucleicos", "Carbohidratos", "Lípidos"], answer: "Lípidos" },
+                { question: "¿Qué postula la teoría celular?", options: ["Que las células son inmortales", "Que las células tienen emociones", "Que sólo los humanos tienen células", "Que todos los seres vivos están compuestos por células"], answer: "Que todos los seres vivos están compuestos por células" },
+                { question: "¿Qué tipo de célula tiene núcleo definido?", options: ["Bacteriana", "Plasmática", "Procariota", "Eucariota"], answer: "Eucariota" },
+                { question: "¿Qué es el ATP?", options: ["Hormona del crecimiento", "Enzima digestiva", "Componente de proteínas", "Fuente principal de energía celular"], answer: "Fuente principal de energía celular" },
+                { question: "¿Cuál proceso usa luz solar para producir alimento?", options: ["Fermentación", "Respiración celular", "Quimiosíntesis", "Fotosíntesis"], answer: "Fotosíntesis" },
+                { question: "¿Qué técnica permite amplificar secuencias de ADN?", options: ["Transcripción", "Traducción", "Replicación", "PCR (reacción en cadena de la polimerasa)"], answer: "PCR (reacción en cadena de la polimerasa)" },
+                { question: "¿Qué tipo de organismo tiene genes introducidos artificialmente?", options: ["Natural", "Autótrofo", "Eucariota", "Transgénico"], answer: "Transgénico" }
+
+            ],
+            geography: [
+                { question: "¿Qué son los puntos imaginarios en geografía?", options: ["Ubicaciones exactas sobre la superficie terrestre", "Líneas que dividen regiones del planeta", "Círculos que rodean la Tierra", "Coordenadas gráficas para localizar lugares"], answer: "Coordenadas gráficas para localizar lugares" },
+                { question: "¿Qué línea imaginaria divide la Tierra en hemisferios norte y sur?", options: ["El meridiano de Greenwich", "El eje terrestre", "El ecuador", "El círculo polar ártico"], answer: "El ecuador" },
+                { question: "¿Qué capa del Sol es visible y emite luz y calor?", options: ["La corona", "La cromosfera", "La fotosfera", "El núcleo"], answer: "La fotosfera" },
+                { question: "¿Qué fenómeno ocurre cuando la Luna se interpone entre el Sol y la Tierra?", options: ["Eclipse lunar", "Eclipse solar", "Fase lunar llena", "Marea alta"], answer: "Eclipse solar" },
+                { question: "¿Qué procesos están involucrados en la formación del relieve terrestre?", options: ["Evaporación y condensación", "Endógenos y exógenos", "Latitud y longitud", "Fotosíntesis y mareas"], answer: "Endógenos y exógenos" },
+                { question: "¿Qué capa de la Tierra incluye la corteza terrestre y la parte superior del manto?", options: ["La atmósfera", "La hidrosfera", "La litosfera", "El núcleo"], answer: "La litosfera" },
+                { question: "¿Qué elemento de un mapa indica la orientación cardinal?", options: ["La escala", "La leyenda", "La rosa de los vientos", "El título"], answer: "La rosa de los vientos" },
+                { question: "¿Qué tipo de coordenada mide la distancia angular respecto al ecuador?", options: ["Longitud", "Latitud", "Altitud", "Proyección cartográfica"], answer: "Latitud" },
+                { question: "¿Qué capa del Sol transporta energía mediante convección?", options: ["La zona radiactiva", "La zona convectiva", "La fotosfera", "La corona"], answer: "La zona convectiva" },
+                { question: "¿Qué capa de gases rodea la Tierra y está compuesta principalmente por nitrógeno y oxígeno?", options: ["La hidrosfera", "La atmósfera", "La litosfera", "La fotos"], answer: "La atmósfera" },
+                { question: "¿Qué son los puntos imaginarios en geografía?", options: ["Líneas que dividen continentes", "Ubicaciones exactas sobre la superficie terrestre", "Regiones climáticas", "Coordenadas móviles"], answer: "Ubicaciones exactas sobre la superficie terrestre" },
+                { question: "¿Cuál de los siguientes es un ejemplo de línea imaginaria?", options: ["Polo Norte", "Trópico de Cáncer", "Meridiano de Greenwich", "Punto de coordenadas"], answer: "Meridiano de Greenwich" },
+                { question: "¿Qué función tienen los círculos imaginarios?", options: ["Marcar zonas horarias", "Definir zonas climáticas y de luz", "Separar países", "Indicar altitud"], answer: "Definir zonas climáticas y de luz" },
+                { question: "¿Qué define la latitud?", options: ["Distancia respecto al meridiano de Greenwich", "Altura sobre el nivel del mar", "Distancia angular respecto al ecuador", "Posición en el hemisferio oriental"], answer: "Distancia angular respecto al ecuador" },
+                { question: "¿Qué define la longitud?", options: ["Distancia angular respecto al ecuador", "Distancia angular respecto al meridiano de Greenwich", "Altura sobre el nivel del mar", "Posición en el hemisferio norte"], answer: "Distancia angular respecto al meridiano de Greenwich" },
+                { question: "¿Qué estudia la metodología geográfica?", options: ["Únicamente fenómenos naturales", "Solo mapas digitales", "Fenómenos naturales y humanos en el espacio", "Coordenadas geográficas"], answer: "Fenómenos naturales y humanos en el espacio" },
+                { question: "¿Cuál de los siguientes es un principio metodológico de la geografía?", options: ["Simbología", "Localización y distribución", "Proyección cartográfica", "Rosa de los vientos"], answer: "Localización y distribución" },
+                { question: "¿Qué es la cartografía?", options: ["Ciencia que estudia los volcanes", "Arte de medir distancias", "Ciencia y arte de representar la superficie terrestre", "Técnica para calcular coordenadas"], answer: "Ciencia y arte de representar la superficie terrestre" },
+                { question: "¿Cuál NO es un elemento del mapa?", options: ["Escala", "Leyenda", "Núcleo", "Rosa de los vientos"], answer: "Núcleo" },
+                { question: "¿Qué tipo de mapa representa información específica como clima o población?", options: ["Mapa físico", "Mapa político", "Mapa temático", "Mapa de coordenadas"], answer: "Mapa temático" },
+                { question: "¿Cuál es la capa más interna del Sol?", options: ["Fotosfera", "Núcleo", "Corona", "Cromosfera"], answer: "Núcleo" },
+                { question: "¿Qué ocurre en la zona radiativa del Sol?", options: ["Se forman manchas solares", "Se produce la fusión nuclear", "La energía se transporta por radiación", "Se genera luz visible"], answer: "La energía se transporta por radiación" },
+                { question: "¿Qué capa del Sol es visible desde la Tierra?", options: ["Núcleo", "Zona convectiva", "Fotosfera", "Cromosfera"], answer: "Fotosfera" },
+                { question: "¿Qué fenómeno lunar afecta el nivel del mar?", options: ["Fases lunares", "Eclipses", "Mareas", "Rotación lunar"], answer: "Mareas" },
+                { question: "¿Qué ocurre en un eclipse solar?", options: ["La Tierra bloquea la luz del Sol", "La Luna se interpone entre el Sol y la Tierra", "El Sol se oculta tras la Tierra", "La Luna desaparece"], answer: "La Luna se interpone entre el Sol y la Tierra" },
+                { question: "¿Qué capa terrestre incluye la corteza y parte del manto?", options: ["Hidrosfera", "Atmósfera", "Litosfera", "Biosfera"], answer: "Litosfera" },
+                { question: "¿Qué proceso es exógeno en la formación del relieve?", options: ["Terremoto", "Volcán", "Erosión", "Placas tectónicas"], answer: "Erosión" },
+                { question: "¿Qué incluye la hidrosfera?", options: ["Solo océanos", "Agua en todas sus formas", "Gases atmosféricos", "Rocas y minerales"], answer: "Agua en todas sus formas" },
+                { question: "¿Qué fenómeno estudia el ciclo hidrológico?", options: ["Formación de montañas", "Movimiento de placas", "Circulación del agua", "Cambios climáticos"], answer: "Circulación del agua" },
+                { question: "¿Qué ayuda a prevenir desastres naturales?", options: ["Uso de mapas políticos", "Educación, monitoreo y protocolos de seguridad", "Eliminación de zonas sísmicas", "Reducción de la atmósfera"], answer: "Educación, monitoreo y protocolos de seguridad" }
+            ]
+        };
+
+        const subjectTranslations = {
+            physics: "Física",
+            biology: "Biología",
+            geography: "Geografía"
+        };
+
+        let currentQuestionIndex = 0;
+        let answeredQuestions = 0;
+        let correctAnswers = 0;
+        let shuffledQuestions = {};
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function getSubjectFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('subject') || 'physics';
+        }
+
+        function loadQuestion() {
+            const subject = getSubjectFromURL();
+            if (!shuffledQuestions[subject]) {
+                shuffledQuestions[subject] = [...questionData[subject]];
+                shuffle(shuffledQuestions[subject]);
+                shuffledQuestions[subject].forEach(q => shuffle(q.options));
+            }
+            const questions = shuffledQuestions[subject];
+            const currentQuestion = questions[currentQuestionIndex];
+            const questionElement = document.getElementById('question');
+            const optionsElement = document.getElementById('options');
+
+            questionElement.textContent = currentQuestion.question;
+            optionsElement.innerHTML = '';
+
+            currentQuestion.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<label><input type="radio" name="answer" value="${option}"> ${option}</label>`;
+                optionsElement.appendChild(li);
+            });
+
+            updateProgress();
+            document.getElementById('submit-btn').style.display = 'block';
+            document.getElementById('navigation-buttons').style.display = 'flex';
+        }
+
+        function updateProgress() {
+            const subject = getSubjectFromURL();
+            const totalQuestions = shuffledQuestions[subject].length;
+            const progress = (answeredQuestions / totalQuestions) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            document.getElementById('progress').textContent = `${Math.round(progress)}%`;
+        }
+
+        function submitAnswer() {
+            const selectedOption = document.querySelector('input[name="answer"]:checked');
+            if (!selectedOption) {
+                alert('Por favor, selecciona una respuesta.');
+                return;
+            }
+
+            const subject = getSubjectFromURL();
+            const questions = shuffledQuestions[subject];
+            const currentQuestion = questions[currentQuestionIndex];
+            const userAnswer = selectedOption.value; // Ahora es el texto de la opción
+            const correctAnswer = currentQuestion.answer; // Ahora es el texto de la respuesta correcta
+            const selectedLabel = selectedOption.parentElement;
+
+            console.log("User Answer:", userAnswer); // Depuración
+            console.log("Correct Answer:", correctAnswer); // Depuración
+            console.log("Options:", currentQuestion.options); // Depuración
+
+            if (userAnswer === correctAnswer) {
+                selectedLabel.classList.add('correct');
+                correctAnswers++;
+            } else {
+                selectedLabel.classList.add('wrong');
+                const correctLabels = document.querySelectorAll('input[name="answer"]');
+                correctLabels.forEach(input => {
+                    if (input.value === correctAnswer) {
+                        input.parentElement.classList.add('correct');
+                    }
+                });
+            }
+
+            answeredQuestions++;
+            updateProgress();
+
+            if (currentQuestionIndex < questions.length - 1) {
+                setTimeout(loadQuestion, 1000);
+            } else {
+                setTimeout(() => {
+                    const totalQuestions = questions.length;
+                    document.getElementById('question-container').innerHTML = `
+                        <p>¡Felicidades, has terminado el cuestionario!</p>
+                        <div id="score" class="score">Puntuación: ${correctAnswers}/${totalQuestions}</div>
+                    `;
+                    document.getElementById('submit-btn').style.display = 'none';
+                    document.getElementById('navigation-buttons').innerHTML = `
+                        <button id="retry-btn" onclick="retryQuiz()">Volver a Intentar</button>
+                        <div class="back-button">
+                            <a href="index.html">Volver a Materias</a>
+                        </div>
+                    `;
+                }, 1000);
+            }
+
+            currentQuestionIndex++;
+        }
+
+        function retryQuiz() {
+            currentQuestionIndex = 0;
+            answeredQuestions = 0;
+            correctAnswers = 0;
+            const subject = getSubjectFromURL();
+            delete shuffledQuestions[subject]; // Fuerza un nuevo barajado
+            document.getElementById('question-container').innerHTML = `
+                <p id="question" class="question"></p>
+                <ul id="options" class="options"></ul>
+            `;
+            document.getElementById('score').textContent = '';
+            document.getElementById('navigation-buttons').innerHTML = `
+                <div class="back-button">
+                    <a href="index.html">Volver a Materias</a>
+                </div>
+                <button id="submit-btn" onclick="submitAnswer()">Enviar Respuesta</button>
+            `;
+            loadQuestion(); // Asegura que se cargue la primera pregunta
+        }
+
+        window.onload = () => {
+            const subject = getSubjectFromURL();
+            const translatedSubject = subjectTranslations[subject] || subject.charAt(0).toUpperCase() + subject.slice(1);
+            document.getElementById('page-title').textContent = `Preguntas - ${translatedSubject}`;
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
